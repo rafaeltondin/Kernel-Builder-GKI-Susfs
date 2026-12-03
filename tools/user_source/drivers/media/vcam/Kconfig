@@ -1,0 +1,8 @@
+config VCAM_INTERCEPT
+    tristate "Virtual Camera Intercept (Stealth)"
+    depends on KPROBES
+    default m
+    help
+      Kernel module that intercepts V4L2 calls to the front camera
+      and redirects them to a virtual video source.
+      This operates at kernel level for maximum stealth.

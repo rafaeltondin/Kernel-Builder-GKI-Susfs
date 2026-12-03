@@ -1,0 +1,4 @@
+
+# VCAM Intercept Module
+CONFIG_VCAM_INTERCEPT=m
+CONFIG_KPROBES=y
