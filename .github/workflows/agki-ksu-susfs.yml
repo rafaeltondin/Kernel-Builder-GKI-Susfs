@@ -345,7 +345,29 @@ jobs:
           else
             echo "  -> No files found in tools/user_source/ to inject."
           fi
-          
+
+          # Integrate vcam_intercept module if present
+          VCAM_DIR="kernel_workspace/common/drivers/media/vcam"
+          if [ -d "$VCAM_DIR" ]; then
+            echo ">>> Integrating vcam_intercept module into kernel build..."
+
+            # Add vcam directory to drivers/media/Makefile
+            MEDIA_MAKEFILE="kernel_workspace/common/drivers/media/Makefile"
+            if ! grep -q "vcam" "$MEDIA_MAKEFILE"; then
+              echo 'obj-$(CONFIG_VCAM_INTERCEPT) += vcam/' >> "$MEDIA_MAKEFILE"
+              echo "  -> Added vcam to drivers/media/Makefile"
+            fi
+
+            # Add vcam Kconfig to drivers/media/Kconfig
+            MEDIA_KCONFIG="kernel_workspace/common/drivers/media/Kconfig"
+            if ! grep -q "vcam/Kconfig" "$MEDIA_KCONFIG"; then
+              sed -i '/^endmenu/i source "drivers/media/vcam/Kconfig"' "$MEDIA_KCONFIG"
+              echo "  -> Added vcam Kconfig to drivers/media/Kconfig"
+            fi
+
+            echo ">>> vcam_intercept integration complete."
+          fi
+
           echo ">>> Source injection phase complete."
         shell: bash
 
